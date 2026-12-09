@@ -5,25 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Choose a Tornado — Ignitednado</title>
   <style>
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#392820,#101116 60%);color:#fff2d4;font-family:Arial,sans-serif}.wrap{width:min(1040px,92vw);margin:auto;padding:34px 0 56px}.back{color:#ffbd68;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}.eyebrow{margin:48px 0 10px;color:#ff9d2e;letter-spacing:.22em;text-transform:uppercase;font-size:.75rem}h1{font-size:clamp(2.5rem,7vw,5rem);margin:0;letter-spacing:-.05em}header p{max-width:680px;color:#c6c2bf;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:30px}.storm{appearance:none;text-align:left;min-height:205px;padding:22px;border:1px solid #55433a;border-radius:16px;background:linear-gradient(145deg,rgba(255,157,46,.12),rgba(12,12,16,.9));color:inherit;cursor:pointer;transition:transform .2s,border-color .2s}.storm:hover,.storm:focus-visible{transform:translateY(-4px);border-color:#ff9d2e;outline:none}.storm .rank{color:#ff9d2e;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}.storm h2{margin:17px 0 8px;color:#ffbd68}.storm p{margin:0;color:#c6c2bf;line-height:1.5}.hint{margin-top:24px;color:#c6c2bf;font-size:.9rem}.fade{position:fixed;inset:0;z-index:5;background:#050507;opacity:0;pointer-events:none;transition:opacity .55s ease}.fade.active{opacity:1;pointer-events:all}body.leaving .fade{opacity:1}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#392820,#101116 60%);color:#fff2d4;font-family:Arial,sans-serif}.wrap{width:min(1080px,92vw);margin:auto;padding:34px 0 56px}.back{color:#ffbd68;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}.eyebrow{margin:48px 0 10px;color:#ff9d2e;letter-spacing:.22em;text-transform:uppercase;font-size:.75rem}h1{font-size:clamp(2.5rem,7vw,5rem);margin:0;letter-spacing:-.05em}header p,.hint{max-width:720px;color:#c6c2bf;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:28px}.storm{appearance:none;text-align:left;min-height:165px;padding:20px;border:1px solid #55433a;border-radius:16px;background:linear-gradient(145deg,rgba(255,157,46,.12),rgba(12,12,16,.9));color:inherit;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}.storm:hover,.storm:focus-visible{transform:translateY(-3px);border-color:#ff9d2e;outline:none}.storm[aria-pressed="true"]{border-color:#ffbd68;background:linear-gradient(145deg,rgba(255,157,46,.28),rgba(12,12,16,.94));box-shadow:0 0 0 1px #ffbd68,0 12px 35px #0006}.rank{color:#ff9d2e;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}.storm h2{margin:13px 0 7px;color:#ffbd68;font-size:1.15rem}.storm p{margin:0;color:#c6c2bf;line-height:1.45;font-size:.9rem}.advanced{margin-top:28px;padding:24px;border:1px solid #55433a;border-radius:16px;background:rgba(12,12,16,.7)}.advanced h2{margin:0 0 6px}.advanced>p{margin:0 0 20px;color:#c6c2bf;line-height:1.5}.settings{display:flex;flex-wrap:wrap;gap:26px;align-items:end}.field{display:grid;gap:9px}.field label,.field legend{color:#ffbd68;font-weight:700;font-size:.85rem;letter-spacing:.06em}.scales{display:flex;gap:8px}.scales label{display:flex;gap:7px;align-items:center;padding:11px 14px;border:1px solid #55433a;border-radius:10px;color:#fff2d4;cursor:pointer}.scales label:has(input:checked){border-color:#ff9d2e;background:#ff9d2e1c}.scales input{accent-color:#ff9d2e}.field select{min-width:190px;padding:12px;border:1px solid #55433a;border-radius:10px;background:#17171b;color:#fff2d4;font:inherit}.scale-note{font-size:.8rem;color:#aaa5a1;margin-top:16px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}.continue{border:0;border-radius:999px;padding:14px 22px;background:#ff9d2e;color:#171116;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.continue:disabled{opacity:.42;cursor:not-allowed}.selection-note{color:#c6c2bf;font-size:.9rem}.fade{position:fixed;inset:0;z-index:5;background:#050507;opacity:0;pointer-events:none;transition:opacity .55s ease}.fade.active{opacity:1;pointer-events:all}body.leaving .fade{opacity:1}@media(max-width:600px){.settings{gap:18px}.field select{min-width:0;width:100%}.continue{width:100%}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
   </style>
 </head>
-<body><main class="wrap"><a class="back" href="gamemode.html">← Gamemodes</a><header><p class="eyebrow">Storm selection</p><h1>Choose a Tornado</h1><p>Every storm has different needs. Select one to see terrain options that fit its size and intensity.</p></header><section class="grid" aria-label="Tornado types">
-  <button class="storm" data-type="Dust Devil" data-level="Light"><span class="rank">Light / Small</span><h2>Dust Devil</h2><p>A compact, low-intensity whirl. Best suited to open, dry ground.</p></button>
-  <button class="storm" data-type="Weak Tornado" data-level="Moderate"><span class="rank">Moderate / Narrow</span><h2>Weak Tornado</h2><p>A smaller funnel with room to travel across plains and farmland.</p></button>
-  <button class="storm" data-type="Strong Tornado" data-level="Strong"><span class="rank">Strong / Wide</span><h2>Strong Tornado</h2><p>A powerful storm that needs broad, open landscapes to move through.</p></button>
-  <button class="storm" data-type="Violent Tornado" data-level="Extreme"><span class="rank">Extreme / Massive</span><h2>Violent Tornado</h2><p>The largest option. Choose wide terrain with plenty of space.</p></button>
-</section><p class="hint">Selecting a tornado fades to black before opening terrain selection.</p></main><div class="fade" aria-hidden="true"></div><script>
-  const params=new URLSearchParams(location.search);
-  const mode=params.get('mode')||'classic';
-  document.querySelectorAll('.storm').forEach(button=>button.addEventListener('click',()=>{
-    const next=new URL('terrain.html',location.href);
-    next.searchParams.set('tornado',button.dataset.type);
-    next.searchParams.set('level',button.dataset.level);
-    next.searchParams.set('mode',mode);
-    document.body.classList.add('leaving');
-    document.querySelector('.fade').classList.add('active');
-    window.setTimeout(()=>location.href=next.href,560);
-  }));
-</script></body>
+<body>
+  <main class="wrap">
+    <a class="back" id="back" href="gamemode.html">← Gamemodes</a>
+    <header><p class="eyebrow">Storm selection</p><h1>Choose a Tornado</h1><p>Select a tornado type, then set its rating in Advanced Settings. When you're ready, continue to terrain selection.</p></header>
+    <section class="grid" aria-label="Tornado types" id="tornado-list">
+      <button class="storm" type="button" data-type="Gust nado" data-description="A brief, gust-driven whirlwind that forms in a localized burst."><span class="rank">Brief / Gust-driven</span><h2>Gust nado</h2><p>A quick, compact whirlwind formed by a strong gust.</p></button>
+      <button class="storm" type="button" data-type="Dust Devil" data-description="A small rotating column over heated, dry ground."><span class="rank">Small / Dry ground</span><h2>Dust Devil</h2><p>A sun-heated, rotating column that lifts loose dust.</p></button>
+      <button class="storm" type="button" data-type="Waterspout" data-description="A rotating column over water; choose the coast or open water."><span class="rank">Water / Coastal</span><h2>Waterspout</h2><p>A rotating column over water, with a coastal environment recommended.</p></button>
+      <button class="storm" type="button" data-type="Landspout" data-description="A narrow tornado that develops from the ground up in open country."><span class="rank">Narrow / Open country</span><h2>Landspout</h2><p>A narrow, ground-up vortex often found over open fields.</p></button>
+      <button class="storm" type="button" data-type="Supercell" data-description="A long-lived, organized storm; broad plains give it room to travel."><span class="rank">Organized / Long-lived</span><h2>Supercell</h2><p>A rotating thunderstorm setup with a broad storm track.</p></button>
+      <button class="storm" type="button" data-type="Stovepipe" data-description="A wide, nearly vertical funnel that benefits from wide-open terrain."><span class="rank">Wide / Column-shaped</span><h2>Stovepipe</h2><p>A broad, column-shaped funnel with a large ground circulation.</p></button>
+      <button class="storm" type="button" data-type="Multi-vortex" data-description="Several smaller subvortices rotate around one larger circulation."><span class="rank">Multiple / Complex</span><h2>Multi-vortex</h2><p>Several smaller vortices orbit within a larger circulation.</p></button>
+      <button class="storm" type="button" data-type="Satellite" data-description="A secondary vortex rotates near a dominant tornado; use a broad storm area."><span class="rank">Secondary / Paired</span><h2>Satellite</h2><p>A smaller companion vortex near a larger parent tornado.</p></button>
+      <button class="storm" type="button" data-type="Rope" data-description="A thin, winding funnel; open fields make its path easy to follow."><span class="rank">Thin / Winding</span><h2>Rope</h2><p>A narrow, twisting funnel, often seen as a storm changes strength.</p></button>
+      <button class="storm" type="button" data-type="Dead man walking" data-description="A broad, low, uneven circulation; choose a wide plain or farmland."><span class="rank">Broad / Low profile</span><h2>Dead man walking</h2><p>A low, sprawling circulation with a wide, irregular shape.</p></button>
+    </section>
+    <section class="advanced" aria-labelledby="advanced-title">
+      <h2 id="advanced-title">Advanced Settings</h2>
+      <p>Choose the rating scale and intensity for the selected tornado.</p>
+      <div class="settings">
+        <fieldset class="field" style="border:0;padding:0;margin:0"><legend>Rating scale</legend><div class="scales"><label><input type="radio" name="scale" value="F" checked> Fujita (F)</label><label><input type="radio" name="scale" value="EF"> Enhanced Fujita (EF)</label></div></fieldset>
+        <div class="field"><label for="rating">Intensity rating</label><select id="rating"><option value="1">F1 — Weak</option><option value="2">F2 — Moderate</option><option value="3">F3 — Strong</option><option value="4">F4 — Severe</option><option value="5">F5 — Extreme</option></select></div>
+      </div>
+      <p class="scale-note">Ratings 1–5 are selectable for either scale. These are simulator settings, not official damage estimates.</p>
+      <div class="actions"><button class="continue" id="continue" type="button" disabled>Continue to terrain</button><span class="selection-note" id="selection-note" aria-live="polite">Select a tornado to continue.</span></div>
+    </section>
+  </main>
+  <div class="fade" aria-hidden="true"></div>
+  <script>
+    const params=new URLSearchParams(location.search);
+    const mode=params.get('mode')||'classic';
+    const selected={type:'',description:''};
+    const buttons=[...document.querySelectorAll('.storm')];
+    const rating=document.querySelector('#rating');
+    const continueButton=document.querySelector('#continue');
+    const note=document.querySelector('#selection-note');
+    const updateRatingLabels=()=>{
+      const scale=document.querySelector('input[name="scale"]:checked').value;
+      const names=['Weak','Moderate','Strong','Severe','Extreme'];
+      [...rating.options].forEach((option,index)=>option.textContent=`${scale}${index+1} — ${names[index]}`);
+    };
+    document.querySelectorAll('input[name="scale"]').forEach(input=>input.addEventListener('change',updateRatingLabels));
+    updateRatingLabels();
+    buttons.forEach(button=>button.addEventListener('click',()=>{
+      buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      selected.type=button.dataset.type;
+      selected.description=button.dataset.description;
+      continueButton.disabled=false;
+      note.textContent=`Selected: ${selected.type}`;
+    }));
+    document.querySelector('#back').href=`gamemode.html?mode=${encodeURIComponent(mode)}`;
+    continueButton.addEventListener('click',()=>{
+      if(!selected.type)return;
+      const next=new URL('terrain.html',location.href);
+      next.searchParams.set('tornado',selected.type);
+      next.searchParams.set('description',selected.description);
+      next.searchParams.set('scale',document.querySelector('input[name="scale"]:checked').value);
+      next.searchParams.set('rating',rating.value);
+      next.searchParams.set('mode',mode);
+      document.body.classList.add('leaving');
+      document.querySelector('.fade').classList.add('active');
+      window.setTimeout(()=>location.href=next.href,560);
+    });
+  </script>
+</body>
 </html>

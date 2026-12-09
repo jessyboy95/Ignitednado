@@ -5,42 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Choose Terrain — Ignitednado</title>
   <style>
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#26383b,#101116 62%);color:#fff2d4;font-family:Arial,sans-serif;animation:reveal .65s ease both}.wrap{width:min(1040px,92vw);margin:auto;padding:34px 0 56px}.back{color:#ffbd68;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}.eyebrow{margin:48px 0 10px;color:#ff9d2e;letter-spacing:.22em;text-transform:uppercase;font-size:.75rem}h1{font-size:clamp(2.5rem,7vw,5rem);margin:0;letter-spacing:-.05em}.summary{color:#c6c2bf;line-height:1.6}.storm-label{display:inline-block;margin-top:18px;padding:9px 13px;border:1px solid #775638;border-radius:999px;color:#ffcb83;font-size:.8rem;letter-spacing:.08em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:30px}.terrain{min-height:190px;padding:22px;border:1px solid #465759;border-radius:16px;background:linear-gradient(145deg,rgba(95,150,129,.2),rgba(12,12,16,.88));color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}.terrain:hover,.terrain:focus-visible{transform:translateY(-4px);border-color:#a5d6b1;outline:none}.terrain h2{margin:15px 0 8px;color:#c8e3c2}.terrain p{margin:0;color:#c6c2bf;line-height:1.5}.terrain .fit{font-size:.72rem;color:#ffbd68;letter-spacing:.12em;text-transform:uppercase}.fade{position:fixed;inset:0;z-index:3;background:#050507;animation:fadeout .65s ease both;pointer-events:none}@keyframes reveal{from{opacity:0}to{opacity:1}}@keyframes fadeout{from{opacity:1}to{opacity:0}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important}}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#26383b,#101116 62%);color:#fff2d4;font-family:Arial,sans-serif;animation:reveal .65s ease both}.wrap{width:min(1040px,92vw);margin:auto;padding:34px 0 56px}.back{color:#ffbd68;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}.eyebrow{margin:48px 0 10px;color:#ff9d2e;letter-spacing:.22em;text-transform:uppercase;font-size:.75rem}h1{font-size:clamp(2.5rem,7vw,5rem);margin:0;letter-spacing:-.05em}.summary{color:#c6c2bf;line-height:1.6}.storm-label{display:inline-block;margin-top:18px;padding:9px 13px;border:1px solid #775638;border-radius:999px;color:#ffcb83;font-size:.8rem;letter-spacing:.08em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:30px}.terrain{display:block;width:100%;min-height:190px;padding:22px;border:1px solid #465759;border-radius:16px;background:linear-gradient(145deg,rgba(95,150,129,.2),rgba(12,12,16,.88));color:inherit;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s}.terrain:hover,.terrain:focus-visible{transform:translateY(-4px);border-color:#a5d6b1;outline:none}.terrain h2{margin:15px 0 8px;color:#c8e3c2}.terrain p{margin:0;color:#c6c2bf;line-height:1.5}.terrain .fit{font-size:.72rem;color:#ffbd68;letter-spacing:.12em;text-transform:uppercase}.fade{position:fixed;inset:0;z-index:3;background:#050507;animation:fadeout .65s ease both;pointer-events:none}@keyframes reveal{from{opacity:0}to{opacity:1}}@keyframes fadeout{from{opacity:1}to{opacity:0}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important}}
   </style>
 </head>
-<body><main class="wrap"><a class="back" id="back" href="tornadoes.html">← Tornado selection</a><header><p class="eyebrow">Find the right landscape</p><h1>Choose Terrain</h1><p class="summary" id="summary">Pick terrain that gives your tornado the room it needs.</p><span class="storm-label" id="storm-label">Selected storm</span></header><section class="grid" aria-label="Terrain choices" id="terrains"></section></main><div class="fade" aria-hidden="true"></div><script>
-  const params=new URLSearchParams(location.search);
-  const tornado=params.get('tornado')||'Tornado';
-  const level=params.get('level')||'Moderate';
-  const mode=params.get('mode')||'classic';
-  document.title=`Choose Terrain — ${tornado} — Ignitednado`;
-  document.querySelector('#storm-label').textContent=`${tornado} · ${level} intensity · ${mode.replace('-', ' ')}`;
-  const notes={
-    'Dust Devil':'A Dust Devil is small and light. Dry, open terrain is the best fit.',
-    'Weak Tornado':'A Weak Tornado suits open fields and farmland, with clear paths to travel.',
-    'Strong Tornado':'A Strong Tornado needs broad terrain and room to move.',
-    'Violent Tornado':'A Violent Tornado needs the widest open terrain available.'
-  };
-  document.querySelector('#summary').textContent=notes[tornado]||'Choose an open landscape suited to your selected tornado.';
-  const terrainOptions=[
-    {name:'Open Plains',fit:'Best for every storm',description:'Wide, unobstructed grassland with plenty of room for a storm path.'},
-    {name:'Farmland',fit:level==='Light'?'Great fit':'Good fit',description:'Rural fields, scattered buildings, and long stretches of open ground.'},
-    {name:'Dry Basin',fit:level==='Light'?'Ideal for light storms':'Open landscape',description:'A broad, dry landscape suited to smaller vortices and clear visibility.'},
-    {name:'Woodland Edge',fit:level==='Extreme'?'Tight for extreme storms':'Mixed terrain',description:'A varied landscape where open clearings meet patches of trees.'}
-  ];
-  const grid=document.querySelector('#terrains');
-  terrainOptions.forEach((terrain,index)=>{
-    const link=document.createElement('a');
-    link.className='terrain';
-    link.href=`#terrain-${index+1}`;
-    link.innerHTML=`<span class="fit">${terrain.fit}</span><h2>${terrain.name}</h2><p>${terrain.description}</p>`;
-    link.addEventListener('click',event=>{
-      event.preventDefault();
-      link.innerHTML=`<span class="fit">Terrain selected</span><h2>${terrain.name}</h2><p>${tornado} is ready for this landscape. Simulation setup can continue here.</p>`;
-      grid.querySelectorAll('.terrain').forEach(other=>{if(other!==link)other.setAttribute('aria-disabled','true');});
+<body>
+  <main class="wrap">
+    <a class="back" id="back" href="tornadoes.html">← Tornado selection</a>
+    <header><p class="eyebrow">Find the right landscape</p><h1>Choose Terrain</h1><p class="summary" id="summary">Pick terrain that gives your tornado the room it needs.</p><span class="storm-label" id="storm-label">Selected storm</span></header>
+    <section class="grid" aria-label="Terrain choices" id="terrains"></section>
+  </main>
+  <div class="fade" aria-hidden="true"></div>
+  <script>
+    const params=new URLSearchParams(location.search);
+    const tornado=params.get('tornado')||'Tornado';
+    const description=params.get('description')||'Choose an open landscape suited to your selected tornado.';
+    const scale=params.get('scale')||'F';
+    const rating=params.get('rating')||'1';
+    const mode=params.get('mode')||'classic';
+    document.title=`Choose Terrain — ${tornado} — Ignitednado`;
+    document.querySelector('#storm-label').textContent=`${tornado} · ${scale}${rating} · ${mode.replace('-', ' ')}`;
+    document.querySelector('#summary').textContent=description;
+    const options=[
+      {name:'Open Plains',fit:'Best for every storm',description:'Wide, unobstructed grassland with plenty of room for a storm path.'},
+      {name:'Farmland',fit:'Fields and rural roads',description:'Rural fields, scattered buildings, and long stretches of open ground.'},
+      {name:'Dry Basin',fit:'Dry, open landscape',description:'A broad, dry landscape suited to clear visibility and open movement.'},
+      {name:'Coastal Waters',fit:tornado==='Waterspout'?'Recommended for waterspouts':'Coastal environment',description:'Open water and shoreline terrain. A natural fit for waterspouts.'},
+      {name:'Woodland Edge',fit:'Mixed terrain',description:'A varied landscape where open clearings meet patches of trees.'}
+    ];
+    const grid=document.querySelector('#terrains');
+    options.forEach(terrain=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='terrain';
+      button.innerHTML=`<span class="fit">${terrain.fit}</span><h2>${terrain.name}</h2><p>${terrain.description}</p>`;
+      button.addEventListener('click',()=>{
+        const next=new URL('gameplay.html',location.href);
+        next.searchParams.set('tornado',tornado);
+        next.searchParams.set('description',description);
+        next.searchParams.set('scale',scale);
+        next.searchParams.set('rating',rating);
+        next.searchParams.set('terrain',terrain.name);
+        next.searchParams.set('mode',mode);
+        document.querySelector('.fade').style.animation='none';
+        document.querySelector('.fade').style.opacity='0';
+        requestAnimationFrame(()=>{
+          document.querySelector('.fade').style.animation='fadeout .5s ease reverse both';
+          window.setTimeout(()=>location.href=next.href,480);
+        });
+      });
+      grid.append(button);
     });
-    grid.append(link);
-  });
-  document.querySelector('#back').href=`tornadoes.html?mode=${encodeURIComponent(mode)}`;
-</script></body>
+    document.querySelector('#back').href=`tornadoes.html?mode=${encodeURIComponent(mode)}`;
+  </script>
+</body>
 </html>

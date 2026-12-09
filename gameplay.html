@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ignitednado tornado simulator gameplay scene">
+  <title>Gameplay — Ignitednado</title>
+  <style>
+    *{box-sizing:border-box}:root{color-scheme:dark}body{margin:0;min-height:100vh;background:#15191d;color:#fff2d4;font-family:Arial,sans-serif}.game{position:relative;min-height:100vh;overflow:hidden;background:linear-gradient(#313944 0%,#687477 48%,#51594b 49%,#283029 100%);isolation:isolate}.clouds{position:absolute;inset:0 0 42%;opacity:.8;background:radial-gradient(ellipse at 16% 25%,#16191d 0 9%,transparent 23%),radial-gradient(ellipse at 38% 13%,#22252a 0 14%,transparent 28%),radial-gradient(ellipse at 70% 22%,#171a1f 0 15%,transparent 30%),radial-gradient(ellipse at 90% 12%,#25282d 0 11%,transparent 25%);filter:blur(8px);animation:cloud-drift 28s linear infinite alternate}.horizon{position:absolute;inset:44% 0 25%;background:linear-gradient(180deg,transparent,#394238 78%),repeating-linear-gradient(90deg,transparent 0 7%,#263027 7.2% 7.6%,transparent 7.8% 12%);opacity:.85}.ground{position:absolute;inset:54% -10% -15%;background:repeating-linear-gradient(170deg,transparent 0 46px,rgba(255,255,255,.07) 47px 49px),linear-gradient(180deg,#454a38,#20251f);transform:perspective(450px) rotateX(7deg);transform-origin:top}.storm-scene{position:absolute;left:50%;bottom:13%;width:min(420px,65vw);height:min(570px,67vh);transform:translateX(-50%);filter:drop-shadow(0 0 34px rgba(255,155,60,.3));animation:storm-sway 5s ease-in-out infinite alternate}.funnel{position:absolute;left:50%;bottom:0;width:70%;height:100%;transform:translateX(-50%);clip-path:polygon(43% 0,58% 0,62% 18%,70% 39%,81% 58%,93% 78%,100% 92%,80% 100%,20% 100%,0 92%,8% 78%,19% 58%,30% 39%,38% 18%);background:conic-gradient(from 180deg at 50% 58%,#242221,#ccc4b4,#544c43,#ded4c2,#292725,#a79b88,#252321);opacity:.88;animation:funnel-turn 4s linear infinite}.funnel::after{content:"";position:absolute;inset:16% 10%;border-radius:50%;border:24px solid transparent;border-top-color:rgba(255,242,212,.45);border-bottom-color:rgba(27,25,24,.75);filter:blur(5px);animation:wrap 2.8s linear infinite}.debris{position:absolute;left:50%;bottom:7%;width:95%;height:100px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(39,31,24,.9),rgba(179,116,54,.38) 42%,transparent 72%);filter:blur(14px);animation:debris-pulse 2.3s ease-in-out infinite alternate}.lightning{position:absolute;top:10%;left:58%;width:5px;height:190px;background:#f4f4da;opacity:0;filter:drop-shadow(0 0 12px #fff);clip-path:polygon(45% 0,100% 0,58% 42%,100% 42%,12% 100%,37% 52%,0 52%);animation:flash 9s infinite}.hud{position:absolute;z-index:3;top:22px;left:22px;max-width:min(420px,calc(100vw - 44px));padding:18px 20px;border:1px solid #ffffff3d;border-radius:14px;background:#0a0c0dc9;backdrop-filter:blur(10px);box-shadow:0 12px 35px #0005}.brand{margin:0;color:#ffbd68;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}.hud h1{margin:7px 0 14px;font-size:1.65rem}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:10px;border-radius:9px;background:#ffffff0b}.stat span{display:block;color:#a9aaa5;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}.stat strong{display:block;margin-top:5px;color:#fff2d4;font-size:.95rem}.controls{position:absolute;z-index:3;right:22px;top:22px;display:flex;gap:9px}.controls a,.controls button{display:inline-block;padding:11px 14px;border:1px solid #ffffff55;border-radius:999px;background:#0a0c0dc9;color:#fff2d4;text-decoration:none;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.controls a:hover,.controls button:hover{border-color:#ffbd68;color:#ffbd68}.caption{position:absolute;z-index:3;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 30px);padding:11px 16px;border:1px solid #ffffff35;border-radius:999px;background:#0a0c0dbb;color:#fff2d4;text-align:center;font-size:.75rem;letter-spacing:.06em}.wind{position:absolute;z-index:2;inset:35% 0 10%;opacity:.25;background:repeating-linear-gradient(172deg,transparent 0 54px,rgba(255,255,255,.22) 55px 57px,transparent 58px 98px);animation:wind-slide 2s linear infinite;mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}@keyframes funnel-turn{to{filter:hue-rotate(15deg);transform:translateX(-50%) rotate(2deg)}}@keyframes wrap{to{transform:rotate(360deg)}}@keyframes storm-sway{from{translate:-2% 0}to{translate:2% 0}}@keyframes debris-pulse{to{transform:translateX(-50%) scale(1.15);opacity:.7}}@keyframes wind-slide{to{background-position:0 120px}}@keyframes cloud-drift{to{transform:translateX(5%)}}@keyframes flash{0%,44%,46%,76%,78%,100%{opacity:0}45%,77%{opacity:.9}}@media(max-width:650px){.hud{top:12px;left:12px;padding:13px;max-width:calc(100vw - 24px)}.hud h1{font-size:1.3rem}.controls{top:auto;right:12px;bottom:65px}.controls a,.controls button{padding:9px 11px;font-size:.68rem}.storm-scene{bottom:15%;height:58vh}.caption{bottom:12px;font-size:.65rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+  </style>
+</head>
+<body>
+  <main class="game" aria-label="Tornado gameplay scene">
+    <div class="clouds" aria-hidden="true"></div><div class="horizon" aria-hidden="true"></div><div class="ground" aria-hidden="true"></div><div class="wind" aria-hidden="true"></div><div class="lightning" aria-hidden="true"></div>
+    <div class="storm-scene" aria-hidden="true"><div class="debris"></div><div class="funnel"></div></div>
+    <section class="hud" aria-label="Simulation details"><p class="brand">Ignitednado · Simulation</p><h1 id="storm-name">Tornado</h1><div class="stats"><div class="stat"><span>Rating</span><strong id="storm-rating">F1</strong></div><div class="stat"><span>Terrain</span><strong id="terrain-name">Open Plains</strong></div><div class="stat"><span>Gamemode</span><strong id="mode-name">Free Roam</strong></div><div class="stat"><span>Status</span><strong>In progress</strong></div></div></section>
+    <nav class="controls" aria-label="Gameplay controls"><a href="index.html">Main menu</a><a id="change-terrain" href="terrain.html">Change terrain</a><button type="button" id="pause" aria-pressed="false">Pause scene</button></nav>
+    <p class="caption" id="caption">The storm is moving across the terrain. This is a visual simulator preview.</p>
+  </main>
+  <script>
+    const params=new URLSearchParams(location.search);
+    const tornado=params.get('tornado')||'Gust nado';
+    const terrain=params.get('terrain')||'Open Plains';
+    const scale=params.get('scale')||'F';
+    const rating=params.get('rating')||'1';
+    const mode=params.get('mode')||'classic';
+    document.title=`${tornado} Gameplay — Ignitednado`;
+    document.querySelector('#storm-name').textContent=tornado;
+    document.querySelector('#storm-rating').textContent=`${scale}${rating}`;
+    document.querySelector('#terrain-name').textContent=terrain;
+    document.querySelector('#mode-name').textContent=({classic:'Free Roam',challenge:'Storm Challenge',practice:'Practice'})[mode]||mode;
+    const changeTerrain=new URL('terrain.html',location.href);
+    ['tornado','description','scale','rating','mode'].forEach(key=>{if(params.has(key))changeTerrain.searchParams.set(key,params.get(key));});
+    document.querySelector('#change-terrain').href=changeTerrain.href;
+    const pause=document.querySelector('#pause');
+    pause.addEventListener('click',()=>{
+      const paused=pause.getAttribute('aria-pressed')!=='true';
+      pause.setAttribute('aria-pressed',String(paused));
+      pause.textContent=paused?'Resume scene':'Pause scene';
+      document.querySelector('.game').style.animationPlayState=paused?'paused':'running';
+      document.querySelectorAll('.clouds,.storm-scene,.funnel,.debris,.wind,.lightning').forEach(element=>element.style.animationPlayState=paused?'paused':'running');
+      document.querySelector('#caption').textContent=paused?'Scene paused. Resume when you are ready.':'The storm is moving across the terrain. This is a visual simulator preview.';
+    });
+  </script>
+</body>
+</html>
