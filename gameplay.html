@@ -5,15 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gameplay — Ignitednado</title>
   <style>
-    *{box-sizing:border-box}:root{color-scheme:dark}body{margin:0;min-height:100vh;background:#15191d;color:#fff2d4;font-family:Arial,sans-serif}.game{--sky1:#313944;--sky2:#687477;--horizon:#394238;--earth1:#454a38;--earth2:#20251f;--texture:repeating-linear-gradient(170deg,transparent 0 46px,rgba(255,255,255,.07) 47px 49px);position:relative;min-height:100vh;overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 48%,var(--horizon) 49%,var(--earth1) 65%,var(--earth2) 100%);isolation:isolate;transition:background .5s}.game[data-terrain="Open Plains"]{--sky1:#35414a;--sky2:#94a19a;--horizon:#63704f;--earth1:#657447;--earth2:#39452b;--texture:repeating-linear-gradient(174deg,transparent 0 55px,rgba(218,229,154,.18) 56px 58px,transparent 59px 110px)}.game[data-terrain="Farmland"]{--sky1:#3b424d;--sky2:#8b9b9b;--horizon:#5d6446;--earth1:#766b42;--earth2:#413b27;--texture:repeating-linear-gradient(90deg,transparent 0 9%,rgba(218,196,112,.2) 9.2% 9.6%,transparent 9.8% 18%),repeating-linear-gradient(170deg,transparent 0 48px,rgba(255,255,255,.08) 49px 51px)}.game[data-terrain="Dry Basin"]{--sky1:#55423a;--sky2:#c18c60;--horizon:#92704e;--earth1:#a47b4b;--earth2:#60452f;--texture:repeating-linear-gradient(165deg,transparent 0 48px,rgba(255,224,166,.2) 49px 51px,transparent 52px 100px)}.game[data-terrain="Coastal Waters"]{--sky1:#263b4e;--sky2:#718a91;--horizon:#416f78;--earth1:#246678;--earth2:#123b51;--texture:repeating-linear-gradient(174deg,transparent 0 27px,rgba(197,235,239,.25) 28px 30px,transparent 31px 62px)}.game[data-terrain="Woodland Edge"]{--sky1:#293b3b;--sky2:#71857b;--horizon:#263b2b;--earth1:#354b30;--earth2:#1d2c20;--texture:repeating-linear-gradient(90deg,transparent 0 5%,rgba(22,42,24,.46) 5.2% 6.4%,transparent 6.6% 11%),repeating-linear-gradient(170deg,transparent 0 48px,rgba(255,255,255,.06) 49px 51px)}
-    .clouds{position:absolute;inset:0 0 42%;opacity:.8;background:radial-gradient(ellipse at 16% 25%,#16191d 0 9%,transparent 23%),radial-gradient(ellipse at 38% 13%,#22252a 0 14%,transparent 28%),radial-gradient(ellipse at 70% 22%,#171a1f 0 15%,transparent 30%),radial-gradient(ellipse at 90% 12%,#25282d 0 11%,transparent 25%);filter:blur(8px);animation:cloud-drift 28s linear infinite alternate}.horizon{position:absolute;inset:44% 0 25%;background:linear-gradient(180deg,transparent,var(--horizon) 78%),repeating-linear-gradient(90deg,transparent 0 7%,rgba(22,28,21,.58) 7.2% 7.6%,transparent 7.8% 12%);opacity:.85}.ground{position:absolute;inset:54% -10% -15%;background:var(--texture),linear-gradient(180deg,var(--earth1),var(--earth2));transform:perspective(450px) rotateX(7deg);transform-origin:top}.details{position:absolute;inset:0;pointer-events:none;opacity:.68}.details::before,.details::after{content:"";position:absolute;bottom:22%;width:18%;height:23%;background:linear-gradient(90deg,transparent 0 10%,#192319 11% 18%,transparent 19% 34%,#1b281d 35% 45%,transparent 46% 65%,#182319 66% 78%,transparent 79%);clip-path:polygon(0 100%,0 48%,10% 48%,10% 22%,19% 22%,19% 60%,32% 60%,32% 0,46% 0,46% 56%,58% 56%,58% 32%,70% 32%,70% 68%,82% 68%,82% 17%,92% 17%,92% 100%)}.details::before{left:0}.details::after{right:0;transform:scaleX(-1)}.game[data-terrain="Coastal Waters"] .details::before,.game[data-terrain="Coastal Waters"] .details::after{bottom:38%;height:12%;width:100%;background:repeating-linear-gradient(180deg,transparent 0 16px,rgba(197,235,239,.25) 17px 19px);clip-path:none}.game[data-terrain="Dry Basin"] .details::before,.game[data-terrain="Dry Basin"] .details::after{bottom:29%;height:12%;width:100%;background:linear-gradient(160deg,transparent 0 40%,rgba(77,51,35,.65) 41% 44%,transparent 45% 68%,rgba(77,51,35,.45) 69% 72%,transparent 73%);clip-path:none}.game[data-terrain="Farmland"] .details::before,.game[data-terrain="Farmland"] .details::after{bottom:17%;height:20%;width:40%;background:repeating-linear-gradient(90deg,transparent 0 11%,rgba(230,205,121,.32) 12% 13%,transparent 14% 24%);clip-path:none}.game[data-terrain="Woodland Edge"] .details::before,.game[data-terrain="Woodland Edge"] .details::after{bottom:23%;height:39%;width:32%;background:radial-gradient(ellipse at 50% 20%,#172b1d 0 17%,transparent 18%),radial-gradient(ellipse at 20% 39%,#203923 0 22%,transparent 23%),radial-gradient(ellipse at 80% 47%,#192e20 0 26%,transparent 27%),linear-gradient(90deg,transparent 48%,#332c20 49% 53%,transparent 54%);clip-path:none}
-    .storm-scene{position:absolute;z-index:2;left:50%;top:58%;width:min(420px,65vw);height:min(570px,67vh);transform:translate(-50%,-50%);filter:drop-shadow(0 0 34px rgba(255,155,60,.3));animation:storm-sway 5s ease-in-out infinite alternate;transition:left .2s ease,top .2s ease}.funnel{position:absolute;left:50%;bottom:0;width:70%;height:100%;transform:translateX(-50%);clip-path:polygon(43% 0,58% 0,62% 18%,70% 39%,81% 58%,93% 78%,100% 92%,80% 100%,20% 100%,0 92%,8% 78%,19% 58%,30% 39%,38% 18%);background:conic-gradient(from 180deg at 50% 58%,#242221,#ccc4b4,#544c43,#ded4c2,#292725,#a79b88,#252321);opacity:.88;animation:funnel-turn 4s linear infinite}.funnel::after{content:"";position:absolute;inset:16% 10%;border-radius:50%;border:24px solid transparent;border-top-color:rgba(255,242,212,.45);border-bottom-color:rgba(27,25,24,.75);filter:blur(5px);animation:wrap 2.8s linear infinite}.debris{position:absolute;left:50%;bottom:7%;width:95%;height:100px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(39,31,24,.9),rgba(179,116,54,.38) 42%,transparent 72%);filter:blur(14px);animation:debris-pulse 2.3s ease-in-out infinite alternate}.ai-storm{z-index:1;width:min(280px,42vw);height:min(360px,46vh);opacity:.62;filter:drop-shadow(0 0 24px rgba(100,190,255,.28));animation:none}.ai-storm .funnel{background:conic-gradient(from 180deg at 50% 58%,#1e2d36,#88c8d8,#405865,#c6e8ed,#263740,#87b6c4,#1e2d36)}.lightning{position:absolute;z-index:1;top:10%;left:58%;width:5px;height:190px;background:#f4f4da;opacity:0;filter:drop-shadow(0 0 12px #fff);clip-path:polygon(45% 0,100% 0,58% 42%,100% 42%,12% 100%,37% 52%,0 52%);animation:flash 9s infinite}.wind{position:absolute;z-index:2;inset:35% 0 10%;opacity:.25;background:repeating-linear-gradient(172deg,transparent 0 54px,rgba(255,255,255,.22) 55px 57px,transparent 58px 98px);animation:wind-slide 2s linear infinite;mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}.hud{position:absolute;z-index:3;top:22px;left:22px;max-width:min(420px,calc(100vw - 44px));padding:18px 20px;border:1px solid #ffffff3d;border-radius:14px;background:#0a0c0dc9;backdrop-filter:blur(10px);box-shadow:0 12px 35px #0005}.brand{margin:0;color:#ffbd68;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}.hud h1{margin:7px 0 14px;font-size:1.65rem}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:10px;border-radius:9px;background:#ffffff0b}.stat span{display:block;color:#a9aaa5;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}.stat strong{display:block;margin-top:5px;color:#fff2d4;font-size:.95rem}.controls{position:absolute;z-index:4;right:22px;top:22px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px;max-width:45%}.controls a,.controls button{display:inline-block;padding:11px 14px;border:1px solid #ffffff55;border-radius:999px;background:#0a0c0dc9;color:#fff2d4;text-decoration:none;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.controls a:hover,.controls button:hover{border-color:#ffbd68;color:#ffbd68}.caption{position:absolute;z-index:3;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 30px);padding:11px 16px;border:1px solid #ffffff35;border-radius:999px;background:#0a0c0dbb;color:#fff2d4;text-align:center;font-size:.75rem;letter-spacing:.04em}.key-help{position:absolute;z-index:3;bottom:76px;left:50%;transform:translateX(-50%);padding:7px 11px;border-radius:8px;background:#0a0c0d99;color:#e7e1d4;font-size:.7rem;letter-spacing:.05em}.paused *{animation-play-state:paused!important}@keyframes funnel-turn{to{filter:hue-rotate(15deg);transform:translateX(-50%) rotate(2deg)}}@keyframes wrap{to{transform:rotate(360deg)}}@keyframes storm-sway{from{filter:drop-shadow(0 0 26px rgba(255,155,60,.22))}to{filter:drop-shadow(0 0 42px rgba(255,155,60,.38))}}@keyframes debris-pulse{to{transform:translateX(-50%) scale(1.15);opacity:.7}}@keyframes wind-slide{to{background-position:0 120px}}@keyframes cloud-drift{to{transform:translateX(5%)}}@keyframes flash{0%,44%,46%,76%,78%,100%{opacity:0}45%,77%{opacity:.9}}@media(max-width:700px){.hud{top:12px;left:12px;padding:13px;max-width:calc(100vw - 24px)}.hud h1{font-size:1.3rem}.controls{top:auto;right:12px;left:12px;bottom:120px;max-width:none;justify-content:center}.controls a,.controls button{padding:9px 11px;font-size:.66rem}.storm-scene{width:min(350px,72vw);height:53vh}.ai-storm{width:min(220px,42vw);height:38vh}.key-help{bottom:75px}.caption{bottom:12px;font-size:.65rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    *{box-sizing:border-box}:root{color-scheme:dark}body{margin:0;min-height:100vh;background:#15191d;color:#fff2d4;font-family:Arial,sans-serif}
+    .game{--sky1:#313944;--sky2:#687477;--horizon:#394238;--earth1:#657447;--earth2:#20251f;position:relative;min-height:100vh;overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0,var(--sky2) 48%,var(--horizon) 49%,var(--earth1) 65%,var(--earth2) 100%);isolation:isolate}
+    .game[data-terrain="Open Plains"]{--sky1:#35414a;--sky2:#94a19a;--horizon:#63704f;--earth1:#657447;--earth2:#39452b}
+    .game[data-terrain="Farmland"]{--sky1:#3b424d;--sky2:#8b9b9b;--horizon:#5d6446;--earth1:#766b42;--earth2:#413b27}
+    .game[data-terrain="Dry Basin"]{--sky1:#55423a;--sky2:#c18c60;--horizon:#92704e;--earth1:#a47b4b;--earth2:#60452f}
+    .game[data-terrain="Coastal Waters"]{--sky1:#263b4e;--sky2:#718a91;--horizon:#416f78;--earth1:#246678;--earth2:#123b51}
+    .game[data-terrain="Woodland Edge"]{--sky1:#293b3b;--sky2:#71857b;--horizon:#263b2b;--earth1:#354b30;--earth2:#1d2c20}
+    .clouds{position:absolute;inset:0 0 42%;z-index:-1;background:repeating-linear-gradient(90deg,#20252a 0 48px,#30353a 48px 80px,transparent 80px 112px,#252a2e 112px 160px);opacity:.55}
+    .horizon{position:absolute;inset:44% 0 25%;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 6%,rgba(25,35,25,.45) 6% 7%,transparent 7% 10%)}
+    .ground{position:absolute;inset:54% -10% -15%;z-index:-1;background:repeating-linear-gradient(90deg,var(--earth1) 0 24px,var(--earth2) 24px 48px);transform:perspective(450px) rotateX(7deg);transform-origin:top}
+    .storm-scene{position:absolute;z-index:2;left:50%;top:58%;width:min(300px,48vw);height:min(430px,54vh);transform:translate(-50%,-50%);transition:left .2s ease,top .2s ease;filter:drop-shadow(0 0 16px rgba(114,214,218,.35));pointer-events:none}
+    .tornado-pixels{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+    .ai-storm{z-index:1;width:min(230px,38vw);height:min(340px,43vh);opacity:.88;filter:drop-shadow(0 0 12px rgba(255,255,255,.28))}
+    .hud{position:absolute;z-index:3;top:22px;left:22px;max-width:min(420px,calc(100vw - 44px));padding:18px 20px;border:3px solid #72d6da;background:#0a0c0de8;box-shadow:0 10px 24px #0005}.brand{margin:0;color:#ffbd68;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}.hud h1{margin:7px 0 14px;font-size:1.65rem}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:10px;border:2px solid #ffffff25;background:#ffffff0b}.stat span{display:block;color:#a9aaa5;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}.stat strong{display:block;margin-top:5px;color:#fff2d4;font-size:.95rem}
+    .controls{position:absolute;z-index:4;right:22px;top:22px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px;max-width:45%}.controls a,.controls button{display:inline-block;padding:11px 14px;border:2px solid #ffffff55;border-radius:999px;background:#0a0c0dc9;color:#fff2d4;text-decoration:none;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.controls a:hover,.controls button:hover{border-color:#ffbd68;color:#ffbd68}
+    .caption{position:absolute;z-index:3;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 30px);padding:11px 16px;border:1px solid #ffffff35;border-radius:999px;background:#0a0c0dbb;color:#fff2d4;text-align:center;font-size:.75rem}.key-help{position:absolute;z-index:3;bottom:76px;left:50%;transform:translateX(-50%);padding:7px 11px;border-radius:8px;background:#0a0c0d99;color:#e7e1d4;font-size:.7rem;letter-spacing:.05em}.paused .tornado-pixels{animation-play-state:paused!important}
+    @media(max-width:700px){.hud{top:12px;left:12px;padding:13px;max-width:calc(100vw - 24px)}.hud h1{font-size:1.3rem}.controls{top:auto;right:12px;left:12px;bottom:120px;max-width:none;justify-content:center}.controls a,.controls button{padding:9px 11px;font-size:.66rem}.storm-scene{width:min(260px,64vw);height:43vh}.ai-storm{width:min(200px,40vw);height:34vh}.key-help{bottom:75px}.caption{bottom:12px;font-size:.65rem}}
+    @media(prefers-reduced-motion:reduce){.storm-scene{transition:none}}
   </style>
 </head>
 <body>
   <main class="game" id="game" aria-label="Tornado gameplay scene">
-    <div class="clouds" aria-hidden="true"></div><div class="horizon" aria-hidden="true"></div><div class="ground" aria-hidden="true"></div><div class="details" aria-hidden="true"></div><div class="wind" aria-hidden="true"></div><div class="lightning" aria-hidden="true"></div>
-    <div class="storm-scene" id="player-storm" aria-label="Your tornado"><div class="debris"></div><div class="funnel"></div></div>
+    <div class="clouds" aria-hidden="true"></div><div class="horizon" aria-hidden="true"></div><div class="ground" aria-hidden="true"></div>
+    <div class="storm-scene" id="player-storm" aria-label="Your tornado"><canvas class="tornado-pixels" width="48" height="64"></canvas></div>
     <section class="hud" aria-label="Simulation details"><p class="brand">Ignitednado · Simulation</p><h1 id="storm-name">Tornado</h1><div class="stats"><div class="stat"><span>Rating</span><strong id="storm-rating">F1</strong></div><div class="stat"><span>Terrain</span><strong id="terrain-name">Open Plains</strong></div><div class="stat"><span>Gamemode</span><strong id="mode-name">Free Roam</strong></div><div class="stat"><span>AI storm</span><strong id="ai-status">Off</strong></div></div></section>
     <nav class="controls" aria-label="Gameplay controls"><a href="index.html">Main menu</a><a id="change-terrain" href="terrain.html">Change terrain</a><button type="button" id="ai-toggle" aria-pressed="false">Enable AI storm</button><button type="button" id="pause" aria-pressed="false">Pause scene</button></nav>
     <p class="key-help">Move tornado: W A S D</p><p class="caption" id="caption" aria-live="polite">Use W A S D to move your tornado across the selected terrain.</p>
@@ -35,6 +50,77 @@
     document.querySelector('#storm-rating').textContent=`${scale}${rating}`;
     document.querySelector('#terrain-name').textContent=safeTerrain;
     document.querySelector('#mode-name').textContent=({classic:'Free Roam',challenge:'Storm Challenge',practice:'Practice'})[mode]||mode;
+
+    const tornadoTypes=[
+      {name:'Gust nado',colors:['#eee3c2','#72d6da','#4b8990','#273a40'],width:0.72},
+      {name:'Dust Devil',colors:['#f5d58a','#d9974d','#a86635','#513b2c'],width:0.38},
+      {name:'Waterspout',colors:['#e4f7f4','#8de7df','#49a9b5','#28536a'],width:0.52},
+      {name:'Landspout',colors:['#e5dfc2','#b1c28b','#728c57','#394b36'],width:0.34},
+      {name:'Supercell',colors:['#f3e7d4','#a7b9c9','#667889','#303b4b'],width:0.86},
+      {name:'Stovepipe',colors:['#eee8d7','#bac5c1','#7f9290','#414c50'],width:0.9},
+      {name:'Multi-vortex',colors:['#f5e2c1','#dc9a68','#8e5d60','#473951'],width:0.75},
+      {name:'Satellite',colors:['#e9ecdc','#8fceb1','#568d83','#354b50'],width:0.6},
+      {name:'Rope',colors:['#f0e5c4','#d4c787','#8c8a61','#4c5541'],width:0.24},
+      {name:'Dead man walking',colors:['#e4d7bd','#bb9e82','#74665c','#3b3838'],width:0.96}
+    ];
+    const drawPixelTornado=(canvas,type,phase=0)=>{
+      const ctx=canvas.getContext('2d');
+      const w=canvas.width,h=canvas.height;
+      ctx.clearRect(0,0,w,h);
+      const palette=type.colors;
+      const baseWidth=type.width;
+      // Broad cloud top tapering to a narrow ground point: the funnel is intentionally upside down.
+      for(let y=3;y<59;y++){
+        const t=(y-3)/56;
+        let half=Math.max(2,Math.round((4+baseWidth*18)*(1-t)**0.78));
+        if(type.name==='Multi-vortex') half+=Math.round(Math.sin(y*.62)*2);
+        if(type.name==='Rope') half=Math.max(1,Math.round(2.2*(1-t)+.4));
+        const sway=Math.round(Math.sin(y*.23+phase)*Math.min(3,1+t*2));
+        const center=24+sway;
+        for(let x=center-half;x<=center+half;x++){
+          if(x<1||x>=w-1)continue;
+          const band=(Math.floor((x+y+Math.floor(phase*3))/4)+Math.floor(y/7))%palette.length;
+          const highlight=((x+Math.floor(phase*4))%11===0)&&y>8;
+          ctx.fillStyle=highlight?'#fff5d6':palette[band];
+          ctx.fillRect(x,y,1,1);
+        }
+      }
+      // Pixel cloud cap.
+      for(let x=10;x<38;x++){
+        const edge=Math.min(x-9,38-x);
+        const capHeight=Math.min(5,Math.max(1,edge));
+        for(let y=0;y<capHeight;y++){
+          ctx.fillStyle=palette[(Math.floor((x+y)/5)+1)%palette.length];
+          ctx.fillRect(x,3+y,1,1);
+        }
+      }
+      // Blocky ground debris and a few square fragments.
+      const groundY=59;
+      for(let x=5;x<43;x++){
+        const distance=Math.abs(x-24);
+        if(distance<18&&((x+Math.floor(phase*5))%3!==0)){
+          ctx.fillStyle=palette[(x+Math.floor(phase*2))%palette.length];
+          ctx.fillRect(x,groundY-Math.max(0,Math.floor((18-distance)/7)),2,2);
+        }
+      }
+      for(let i=0;i<8;i++){
+        const x=(i*13+Math.floor(phase*9))%44+2;
+        const y=45+(i*7%12);
+        ctx.fillStyle=palette[i%palette.length];
+        ctx.fillRect(x,y,1+(i%2),1+(i%2));
+      }
+    };
+    const playerType=tornadoTypes.find(type=>type.name.toLowerCase()===tornado.toLowerCase())||tornadoTypes[0];
+    const playerCanvas=player.querySelector('canvas');
+    let animationFrame=0;
+    const animateTornadoes=()=>{
+      const phase=performance.now()/900;
+      drawPixelTornado(playerCanvas,playerType,phase);
+      document.querySelectorAll('.ai-storm canvas').forEach(canvas=>drawPixelTornado(canvas,canvas.tornadoType,phase));
+      animationFrame=requestAnimationFrame(animateTornadoes);
+    };
+    animateTornadoes();
+
     let x=50,y=58;
     const movePlayer=(dx,dy)=>{x=Math.max(12,Math.min(88,x+dx));y=Math.max(24,Math.min(82,y+dy));player.style.left=`${x}%`;player.style.top=`${y}%`;};
     const changeTerrain=new URL('terrain.html',location.href);
@@ -48,27 +134,43 @@
       const directions={w:[0,-2.5],a:[-2.5,0],s:[0,2.5],d:[2.5,0]};
       if(directions[key]){event.preventDefault();movePlayer(...directions[key]);}
     });
+
     const aiButton=document.querySelector('#ai-toggle');
     let aiTimer=null,aiStorm=null;
+    const moveAiStorm=()=>{
+      if(!aiStorm)return;
+      const ax=Math.max(12,Math.min(88,(parseFloat(aiStorm.style.left)||25)+(Math.random()*12-6)));
+      const ay=Math.max(28,Math.min(80,(parseFloat(aiStorm.style.top)||64)+(Math.random()*10-5)));
+      aiStorm.style.left=`${ax}%`;aiStorm.style.top=`${ay}%`;
+    };
     aiButton.addEventListener('click',()=>{
       const enabled=aiButton.getAttribute('aria-pressed')!=='true';
       aiButton.setAttribute('aria-pressed',String(enabled));
       aiButton.textContent=enabled?'Disable AI storm':'Enable AI storm';
-      document.querySelector('#ai-status').textContent=enabled?'Active':'Off';
       if(enabled){
-        aiStorm=document.createElement('div');aiStorm.className='storm-scene ai-storm';aiStorm.setAttribute('aria-label','AI-controlled tornado');aiStorm.setAttribute('aria-hidden','true');aiStorm.innerHTML='<div class="debris"></div><div class="funnel"></div>';game.append(aiStorm);
+        // Pick a fresh random tornado type each time the AI storm is spawned.
+        const aiType=tornadoTypes[Math.floor(Math.random()*tornadoTypes.length)];
+        aiStorm=document.createElement('div');aiStorm.className='storm-scene ai-storm';
+        aiStorm.setAttribute('aria-label',`AI-controlled ${aiType.name}`);aiStorm.setAttribute('aria-hidden','true');
+        const canvas=document.createElement('canvas');canvas.className='tornado-pixels';canvas.width=48;canvas.height=64;canvas.tornadoType=aiType;
+        aiStorm.append(canvas);game.append(aiStorm);
         let ax=25,ay=64;aiStorm.style.left=`${ax}%`;aiStorm.style.top=`${ay}%`;
-        aiTimer=window.setInterval(()=>{ax=Math.max(12,Math.min(88,ax+(Math.random()*12-6)));ay=Math.max(28,Math.min(80,ay+(Math.random()*10-5)));aiStorm.style.left=`${ax}%`;aiStorm.style.top=`${ay}%`;},1100);
-        caption.textContent='AI storm active. Move yours with W A S D; the second storm wanders across the terrain.';
-      }else{window.clearInterval(aiTimer);aiTimer=null;aiStorm?.remove();aiStorm=null;caption.textContent='Use W A S D to move your tornado across the selected terrain.';}
+        document.querySelector('#ai-status').textContent=aiType.name;
+        aiTimer=window.setInterval(moveAiStorm,1100);
+        caption.textContent=`AI spawned a random ${aiType.name}. Move yours with W A S D.`;
+      }else{
+        window.clearInterval(aiTimer);aiTimer=null;aiStorm?.remove();aiStorm=null;
+        document.querySelector('#ai-status').textContent='Off';
+        caption.textContent='Use W A S D to move your tornado across the selected terrain.';
+      }
     });
     const pause=document.querySelector('#pause');
     pause.addEventListener('click',()=>{
       const paused=pause.getAttribute('aria-pressed')!=='true';
       pause.setAttribute('aria-pressed',String(paused));pause.textContent=paused?'Resume scene':'Pause scene';
       game.classList.toggle('paused',paused);
-      if(aiTimer){window.clearInterval(aiTimer);aiTimer=paused?null:window.setInterval(()=>{if(!aiStorm)return;const ax=Math.max(12,Math.min(88,(parseFloat(aiStorm.style.left)||25)+(Math.random()*12-6)));const ay=Math.max(28,Math.min(80,(parseFloat(aiStorm.style.top)||64)+(Math.random()*10-5)));aiStorm.style.left=`${ax}%`;aiStorm.style.top=`${ay}%`;},1100);}
-      caption.textContent=paused?'Scene paused. Resume to continue the simulation.':(aiStorm?'AI storm active. Move yours with W A S D; the second storm wanders across the terrain.':'Use W A S D to move your tornado across the selected terrain.');
+      if(aiTimer){window.clearInterval(aiTimer);aiTimer=paused?null:window.setInterval(moveAiStorm,1100);}
+      caption.textContent=paused?'Scene paused. Resume to continue the simulation.':(aiStorm?`AI ${aiStorm.getAttribute('aria-label').replace('AI-controlled ','')} is active. Move yours with W A S D.`:'Use W A S D to move your tornado across the selected terrain.');
     });
   </script>
 </body>
