@@ -22,40 +22,34 @@
     const scale=params.get('scale')||'F';
     const rating=params.get('rating')||'1';
     const mode=params.get('mode')||'classic';
+    const fromGameplay=params.get('return')==='gameplay';
+    const currentTerrain=params.get('currentTerrain')||'Open Plains';
     document.title=`Choose Terrain — ${tornado} — Ignitednado`;
     document.querySelector('#storm-label').textContent=`${tornado} · ${scale}${rating} · ${mode.replace('-', ' ')}`;
-    document.querySelector('#summary').textContent=description;
+    document.querySelector('#summary').textContent=fromGameplay?'Choose any terrain to switch the active gameplay environment.':'Choose the landscape that best fits your selected tornado.';
     const options=[
-      {name:'Open Plains',fit:'Best for every storm',description:'Wide, unobstructed grassland with plenty of room for a storm path.'},
-      {name:'Farmland',fit:'Fields and rural roads',description:'Rural fields, scattered buildings, and long stretches of open ground.'},
-      {name:'Dry Basin',fit:'Dry, open landscape',description:'A broad, dry landscape suited to clear visibility and open movement.'},
-      {name:'Coastal Waters',fit:tornado==='Waterspout'?'Recommended for waterspouts':'Coastal environment',description:'Open water and shoreline terrain. A natural fit for waterspouts.'},
-      {name:'Woodland Edge',fit:'Mixed terrain',description:'A varied landscape where open clearings meet patches of trees.'}
+      {name:'Open Plains',fit:'Wide-open grassland',description:'Rolling open fields with clear sightlines and lots of room to move.'},
+      {name:'Farmland',fit:'Fields and rural roads',description:'Patchwork crop fields, farm roads, and scattered rural structures.'},
+      {name:'Dry Basin',fit:'Arid and rocky',description:'A warm, dry basin with dusty ground and distant ridgelines.'},
+      {name:'Coastal Waters',fit:tornado==='Waterspout'?'Recommended for waterspouts':'Shoreline and open water',description:'Blue water, waves, and a coastal horizon; especially suited to waterspouts.'},
+      {name:'Woodland Edge',fit:'Forest and clearing',description:'A forest boundary with tree lines, shaded ground, and open clearings.'}
     ];
     const grid=document.querySelector('#terrains');
     options.forEach(terrain=>{
       const button=document.createElement('button');
-      button.type='button';
-      button.className='terrain';
-      button.innerHTML=`<span class="fit">${terrain.fit}</span><h2>${terrain.name}</h2><p>${terrain.description}</p>`;
+      button.type='button';button.className='terrain';
+      button.setAttribute('aria-pressed',String(fromGameplay&&terrain.name===currentTerrain));
+      button.innerHTML=`<span class="fit">${terrain.name===currentTerrain&&fromGameplay?'Current terrain · ':''}${terrain.fit}</span><h2>${terrain.name}</h2><p>${terrain.description}</p>`;
       button.addEventListener('click',()=>{
         const next=new URL('gameplay.html',location.href);
-        next.searchParams.set('tornado',tornado);
-        next.searchParams.set('description',description);
-        next.searchParams.set('scale',scale);
-        next.searchParams.set('rating',rating);
-        next.searchParams.set('terrain',terrain.name);
-        next.searchParams.set('mode',mode);
-        document.querySelector('.fade').style.animation='none';
-        document.querySelector('.fade').style.opacity='0';
-        requestAnimationFrame(()=>{
-          document.querySelector('.fade').style.animation='fadeout .5s ease reverse both';
-          window.setTimeout(()=>location.href=next.href,480);
-        });
+        next.searchParams.set('tornado',tornado);next.searchParams.set('description',description);next.searchParams.set('scale',scale);next.searchParams.set('rating',rating);next.searchParams.set('terrain',terrain.name);next.searchParams.set('mode',mode);
+        const fade=document.querySelector('.fade');fade.style.animation='none';fade.style.opacity='0';
+        requestAnimationFrame(()=>{fade.style.animation='fadeout .5s ease reverse both';window.setTimeout(()=>location.href=next.href,480);});
       });
       grid.append(button);
     });
-    document.querySelector('#back').href=`tornadoes.html?mode=${encodeURIComponent(mode)}`;
+    if(fromGameplay){const back=new URL('gameplay.html',location.href);['tornado','description','scale','rating','mode'].forEach(key=>{if(params.has(key))back.searchParams.set(key,params.get(key));});back.searchParams.set('terrain',currentTerrain);document.querySelector('#back').href=back.href;document.querySelector('#back').textContent='← Back to gameplay';}
+    else document.querySelector('#back').href=`tornadoes.html?mode=${encodeURIComponent(mode)}`;
   </script>
 </body>
 </html>
