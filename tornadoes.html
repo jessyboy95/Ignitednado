@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choose a Tornado — Ignitednado</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#392820,#101116 60%);color:#fff2d4;font-family:Arial,sans-serif}.wrap{width:min(1040px,92vw);margin:auto;padding:34px 0 56px}.back{color:#ffbd68;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}.eyebrow{margin:48px 0 10px;color:#ff9d2e;letter-spacing:.22em;text-transform:uppercase;font-size:.75rem}h1{font-size:clamp(2.5rem,7vw,5rem);margin:0;letter-spacing:-.05em}header p{max-width:680px;color:#c6c2bf;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:30px}.storm{appearance:none;text-align:left;min-height:205px;padding:22px;border:1px solid #55433a;border-radius:16px;background:linear-gradient(145deg,rgba(255,157,46,.12),rgba(12,12,16,.9));color:inherit;cursor:pointer;transition:transform .2s,border-color .2s}.storm:hover,.storm:focus-visible{transform:translateY(-4px);border-color:#ff9d2e;outline:none}.storm .rank{color:#ff9d2e;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}.storm h2{margin:17px 0 8px;color:#ffbd68}.storm p{margin:0;color:#c6c2bf;line-height:1.5}.hint{margin-top:24px;color:#c6c2bf;font-size:.9rem}.fade{position:fixed;inset:0;z-index:5;background:#050507;opacity:0;pointer-events:none;transition:opacity .55s ease}.fade.active{opacity:1;pointer-events:all}body.leaving .fade{opacity:1}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+  </style>
+</head>
+<body><main class="wrap"><a class="back" href="gamemode.html">← Gamemodes</a><header><p class="eyebrow">Storm selection</p><h1>Choose a Tornado</h1><p>Every storm has different needs. Select one to see terrain options that fit its size and intensity.</p></header><section class="grid" aria-label="Tornado types">
+  <button class="storm" data-type="Dust Devil" data-level="Light"><span class="rank">Light / Small</span><h2>Dust Devil</h2><p>A compact, low-intensity whirl. Best suited to open, dry ground.</p></button>
+  <button class="storm" data-type="Weak Tornado" data-level="Moderate"><span class="rank">Moderate / Narrow</span><h2>Weak Tornado</h2><p>A smaller funnel with room to travel across plains and farmland.</p></button>
+  <button class="storm" data-type="Strong Tornado" data-level="Strong"><span class="rank">Strong / Wide</span><h2>Strong Tornado</h2><p>A powerful storm that needs broad, open landscapes to move through.</p></button>
+  <button class="storm" data-type="Violent Tornado" data-level="Extreme"><span class="rank">Extreme / Massive</span><h2>Violent Tornado</h2><p>The largest option. Choose wide terrain with plenty of space.</p></button>
+</section><p class="hint">Selecting a tornado fades to black before opening terrain selection.</p></main><div class="fade" aria-hidden="true"></div><script>
+  const params=new URLSearchParams(location.search);
+  const mode=params.get('mode')||'classic';
+  document.querySelectorAll('.storm').forEach(button=>button.addEventListener('click',()=>{
+    const next=new URL('terrain.html',location.href);
+    next.searchParams.set('tornado',button.dataset.type);
+    next.searchParams.set('level',button.dataset.level);
+    next.searchParams.set('mode',mode);
+    document.body.classList.add('leaving');
+    document.querySelector('.fade').classList.add('active');
+    window.setTimeout(()=>location.href=next.href,560);
+  }));
+</script></body>
+</html>
