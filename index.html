@@ -5,44 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ignitednado — Personal Tornado Simulator</title>
   <style>
-    :root { --cream:#fff2d4; --ember:#ff9d2e; --orange:#ff5a1f; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; overflow:hidden; background:#08070a; color:white; font-family:Inter,Arial,sans-serif; }
-    .scene { position:relative; min-height:100vh; display:grid; place-items:center; isolation:isolate; background:radial-gradient(circle at 50% 72%,rgba(255,94,30,.22),transparent 16%),linear-gradient(180deg,#171923 0%,#2c2d31 62%,#171416 62%,#08070a 100%); }
-    .scene::before { content:""; position:absolute; inset:62% 0 0; z-index:-1; opacity:.65; background:repeating-linear-gradient(167deg,transparent 0 28px,rgba(255,255,255,.025) 29px 30px); }
-    .skyline { position:absolute; bottom:38%; width:100%; height:80px; opacity:.18; background:linear-gradient(90deg,#050506 0 7%,transparent 7% 9%,#050506 9% 15%,transparent 15% 17%,#050506 17% 24%,transparent 24% 27%,#050506 27% 31%,transparent 31% 36%,#050506 36% 43%,transparent 43% 47%,#050506 47% 54%,transparent 54% 58%,#050506 58% 65%,transparent 65% 69%,#050506 69% 75%,transparent 75% 78%,#050506 78% 86%,transparent 86% 90%,#050506 90% 100%); clip-path:polygon(0 100%,0 58%,8% 58%,8% 76%,15% 76%,15% 35%,21% 35%,21% 66%,29% 66%,29% 48%,34% 48%,34% 80%,43% 80%,43% 28%,49% 28%,49% 67%,57% 67%,57% 44%,63% 44%,63% 74%,72% 74%,72% 37%,79% 37%,79% 69%,88% 69%,88% 55%,94% 55%,94% 73%,100% 73%,100% 100%); }
-    .vortex { position:absolute; bottom:8%; width:330px; height:530px; filter:drop-shadow(0 0 24px rgba(255,106,31,.25)); z-index:1; animation:sway 4.8s ease-in-out infinite alternate; }
-    .vortex-core { position:absolute; left:50%; bottom:0; width:290px; height:500px; transform:translateX(-50%); clip-path:polygon(42% 0,58% 0,66% 20%,75% 43%,88% 66%,100% 88%,78% 100%,22% 100%,0 88%,12% 66%,25% 43%,34% 20%); background:radial-gradient(ellipse at 50% 90%,rgba(255,174,50,.95) 0 8%,transparent 9%),conic-gradient(from 210deg,rgba(8,7,10,.95),rgba(255,91,25,.78),rgba(228,213,199,.72),rgba(20,20,22,.9),rgba(255,157,46,.82),rgba(8,7,10,.95)); animation:spin 2.2s linear infinite; }
-    .smoke { position:absolute; left:50%; bottom:20%; width:180px; height:180px; border-radius:48% 52% 55% 45%; background:rgba(203,208,209,.16); filter:blur(18px); animation:smoke 5s ease-in-out infinite alternate; }
-    .smoke.left { transform:translate(-190px,70px) scale(.8); }
-    .smoke.right { transform:translate(20px,10px) scale(1.15); animation-delay:-2s; }
-    .clash { position:absolute; left:50%; bottom:12%; z-index:3; width:130px; height:130px; transform:translateX(-50%); border-radius:50%; background:radial-gradient(circle,#fff 0 2%,#ffd15c 4%,#ff7a21 12%,rgba(255,91,25,.45) 28%,transparent 58%); filter:blur(2px); animation:pulse 1.4s ease-in-out infinite alternate; }
-    .title { position:absolute; z-index:5; top:8%; width:100%; text-align:center; padding:0 24px; animation:arrive 1.8s cubic-bezier(.2,.8,.2,1) both; }
-    .title h1 { margin:0; font-size:clamp(3rem,8vw,7.5rem); line-height:.82; letter-spacing:-.07em; text-transform:uppercase; color:transparent; -webkit-text-stroke:2px rgba(255,242,212,.92); text-shadow:0 0 12px rgba(255,118,34,.32),0 8px 30px rgba(0,0,0,.9); filter:url(#roughen); }
-    .title p { margin:20px 0 0; color:var(--cream); font-size:clamp(.75rem,1.8vw,1.05rem); font-weight:800; letter-spacing:.36em; text-transform:uppercase; text-shadow:0 2px 12px #000; }
-    .menu { position:absolute; z-index:10; left:50%; bottom:5%; transform:translateX(-50%); display:flex; gap:12px; }
-    .menu a { min-width:130px; border:1px solid rgba(255,242,212,.38); border-radius:999px; padding:13px 20px; color:var(--cream); background:rgba(8,7,10,.72); backdrop-filter:blur(8px); font-size:.78rem; font-weight:800; letter-spacing:.16em; text-align:center; text-decoration:none; text-transform:uppercase; transition:.25s ease; }
-    .menu a:hover,.menu a:focus-visible { background:var(--cream); color:#08070a; transform:translateY(-3px); outline:none; }
-    @keyframes spin { to { transform:translateX(-50%) rotate(360deg); } }
-    @keyframes sway { from { transform:translateX(-50%) rotate(-2deg); } to { transform:translateX(-50%) rotate(3deg); } }
-    @keyframes smoke { from { opacity:.25; filter:blur(22px); } to { opacity:.7; filter:blur(12px); } }
-    @keyframes pulse { from { transform:translateX(-50%) scale(.78); opacity:.5; } to { transform:translateX(-50%) scale(1.18); opacity:1; } }
-    @keyframes arrive { from { opacity:0; transform:translateY(-30px) scale(.96); } to { opacity:1; transform:translateY(0) scale(1); } }
-    @media(prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;} }
-    @media(max-width:700px){ .title{top:10%;}.title h1{-webkit-text-stroke-width:1px}.title p{letter-spacing:.22em}.vortex{width:230px;height:420px}.vortex-core{width:220px;height:390px}.menu{bottom:3%;width:calc(100% - 24px);gap:6px}.menu a{min-width:0;flex:1;padding:12px 6px;font-size:.65rem} }
+    :root{--cream:#fff2d4;--pixel-dark:#17191f;--pixel-cyan:#72d6da;--pixel-blue:#3a8994;--ember:#ff9d2e}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;overflow:hidden;background:#08070a;color:white;font-family:Arial,sans-serif;image-rendering:pixelated}
+    .scene{position:relative;min-height:100vh;display:grid;place-items:center;isolation:isolate;background:linear-gradient(180deg,#171d26 0%,#343d46 58%,#17130f 58%,#08070a 100%)}
+    .scene::before{content:"";position:absolute;inset:62% 0 0;opacity:.8;background:repeating-linear-gradient(90deg,#17130f 0 28px,#241e17 28px 56px)}
+    .vortex{position:absolute;z-index:2;bottom:7%;left:50%;width:330px;height:530px;transform:translateX(-50%);filter:drop-shadow(0 0 18px rgba(114,214,218,.45));animation:pixel-sway 3.2s steps(4,end) infinite alternate}
+    .pixel-funnel{position:absolute;left:50%;bottom:0;width:290px;height:500px;transform:translateX(-50%);clip-path:polygon(43% 0,57% 0,57% 12%,62% 12%,62% 25%,69% 25%,69% 38%,76% 38%,76% 54%,84% 54%,84% 68%,94% 68%,94% 83%,100% 83%,100% 100%,0 100%,0 83%,6% 83%,6% 68%,16% 68%,16% 54%,24% 54%,24% 38%,31% 38%,31% 25%,38% 25%,38% 12%,43% 12%);background:
+      linear-gradient(90deg,#4e4a45 0 8%,#d2d0bf 8% 18%,#72d6da 18% 27%,#eee3c2 27% 39%,#4a5a61 39% 48%,#fff5d6 48% 58%,#79aeb1 58% 70%,#403f3d 70% 82%,#b5bdba 82% 100%)}
+    .pixel-funnel::before{content:"";position:absolute;inset:8% 5% 12%;clip-path:polygon(35% 0,65% 0,58% 18%,75% 18%,68% 38%,88% 38%,78% 58%,100% 58%,82% 82%,100% 82%,100% 100%,0 100%,18% 82%,0 82%,22% 58%,0 58%,32% 38%,12% 38%,42% 18%,25% 18%);background:repeating-linear-gradient(135deg,#72d6da 0 10px,#e8dcb9 10px 20px,#2f5e65 20px 30px,#b0c6c4 30px 40px);opacity:.9}
+    .debris{position:absolute;left:50%;bottom:2%;width:230px;height:74px;transform:translateX(-50%);background:radial-gradient(ellipse,#ff9d2e 0 4%,#72d6da 5% 9%,transparent 10%),repeating-conic-gradient(from 12deg,#d8d1bb 0 2deg,transparent 2deg 18deg);clip-path:polygon(0 70%,8% 45%,18% 58%,31% 20%,44% 50%,58% 15%,68% 48%,82% 28%,100% 70%,92% 100%,10% 100%)}
+    .title{position:absolute;z-index:5;top:7%;width:100%;text-align:center;padding:0 24px}.title h1{margin:0;font-size:clamp(3rem,8vw,7.5rem);line-height:.82;letter-spacing:-.07em;text-transform:uppercase;color:#f8f1d2;-webkit-text-stroke:3px #72d6da;text-shadow:7px 7px 0 #17191f,11px 11px 0 #b35d25}.title p{margin:20px 0 0;color:var(--cream);font-size:clamp(.75rem,1.8vw,1.05rem);font-weight:800;letter-spacing:.36em;text-transform:uppercase;text-shadow:3px 3px 0 #17191f}
+    .menu{position:absolute;z-index:10;left:50%;bottom:5%;transform:translateX(-50%);display:flex;gap:12px}.menu a{min-width:130px;border:4px solid #72d6da;border-radius:0;padding:13px 20px;color:var(--cream);background:#17191f;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-align:center;text-decoration:none;text-transform:uppercase}.menu a:hover,.menu a:focus-visible{background:#72d6da;color:#17191f;outline:4px solid #fff2d4}
+    @keyframes pixel-sway{from{transform:translateX(-50%) translateX(-8px) rotate(-1deg)}to{transform:translateX(-50%) translateX(8px) rotate(1deg)}}
+    @media(max-width:700px){.vortex{width:230px;height:420px}.pixel-funnel{width:220px;height:390px}.title{top:10%}.title h1{-webkit-text-stroke-width:2px}.menu{width:calc(100% - 24px);gap:6px}.menu a{min-width:0;flex:1;padding:12px 6px;font-size:.65rem}}
   </style>
 </head>
 <body>
   <main class="scene" aria-label="Ignitednado tornado simulator introduction">
-    <div class="skyline" aria-hidden="true"></div>
-    <div class="vortex" aria-hidden="true"><div class="smoke left"></div><div class="smoke right"></div><div class="vortex-core"></div><div class="clash"></div></div>
+    <div class="vortex" aria-hidden="true"><div class="pixel-funnel"></div><div class="debris"></div></div>
     <header class="title"><h1>Ignitednado</h1><p>Your personal simulator</p></header>
-    <nav class="menu" aria-label="Main navigation">
-      <a href="play.html">Play</a>
-      <a href="tornadoes.html">Tornadoes</a>
-      <a href="gamemode.html">Gamemode</a>
-    </nav>
+    <nav class="menu" aria-label="Main navigation"><a href="play.html">Play</a><a href="tornadoes.html">Tornadoes</a><a href="gamemode.html">Gamemode</a></nav>
   </main>
-  <svg width="0" height="0" aria-hidden="true"><filter id="roughen"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="3"/></filter></svg>
 </body>
 </html>
